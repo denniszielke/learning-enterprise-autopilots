@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">Enterprise autopilots: engineering evidence, decisions and reusable rationale</title>
+  <desc id="diagram-desc">Operating model, not a deployed system or delivered ROI. Generic program, engineering and release owners each receive cited recommendations from one reporting autopilot and return goals, feedback and decisions. Each instance reports to exactly one human; a human may own several instances. Lock symbols indicate owner-and-instance-scoped briefing preferences: read-only recall is enabled only in authorized private console contexts; group, email and public contexts are denied, and preference writes require explicit commands. No preference flows into shared memory. The shared Markdown corpus contains human-authored or approved meeting, requirements, architecture, organization, repository, verification, incident and curated lesson evidence. Retrieval binds tenant, explicitly authorized common shared owner, program and allowed corpus, retaining source paths, IDs, SHA-256 hashes and citations. These provenance fields do not confer trust, authority or approval. Local ontology definitions, topic hierarchies and source-backed graph relationships are separate context views, not a graph-construction pipeline or proof inferred from type labels. Topic and entity resources require dedicated authorized tenant/owner/program boundaries, populated genuine sources and least-privilege whole-resource access; unrestricted company-wide or mixed-ACL graph sharing is unsupported. Solid arrows represent source-supported reads, reporting interactions and manual publication, still live-gated. The dashed lesson proposal is intended automation, not an implemented autonomous publisher or peer message. A human reviews, sanitizes and approves a lesson or rationale; a separately authorized operator imports the approved Markdown; other authorized instances can retrieve and cite it to improve subsequent human interactions. Learning is retrieval-based evidence reuse, not model weight training or copying private preferences. Company leverage names intended benefits, not measured outcomes. Current coordinator tools cannot publish documents or build graphs. SDK/image admission, authorized populated remote resources and OKF YAML parser admission remain blockers; no deployment is asserted.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #17212b; font-size: 26px; }
+      .title { font-size: 42px; font-weight: 700; }
+      .heading { font-size: 28px; font-weight: 700; }
+      .outcome { font-size: 26px; font-weight: 700; }
+      .label { font-size: 24px; }
+      .caption { font-size: 21px; }
+      .human { fill: #fff2d7; stroke: #a36a12; stroke-width: 2; }
+      .agent { fill: #eaf2fc; stroke: #2c65a2; stroke-width: 2; }
+      .memory { fill: #e7f5ef; stroke: #287659; stroke-width: 2; }
+      .context { fill: #f0f7f3; stroke: #7ba58e; stroke-width: 1.5; }
+      .source { fill: #f4f6f8; stroke: #abb7c3; stroke-width: 1.5; }
+      .wrapper { fill: none; stroke: #b7c9bf; stroke-width: 2; }
+      .flow { fill: none; stroke: #287659; stroke-width: 3; marker-end: url(#green-arrow); }
+      .report { fill: none; stroke: #2c65a2; stroke-width: 3; marker-end: url(#blue-arrow); }
+      .feedback { fill: none; stroke: #a36a12; stroke-width: 3; marker-end: url(#gold-arrow); }
+      .proposal { fill: none; stroke: #a36a12; stroke-width: 3; stroke-dasharray: 9 7; marker-end: url(#gold-arrow); }
+      .lock { fill: #f2eafb; stroke: #79509d; stroke-width: 2.5; }
+    </style>
+    <marker id="green-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#287659"/></marker>
+    <marker id="blue-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#2c65a2"/></marker>
+    <marker id="gold-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#a36a12"/></marker>
+  </defs>
+  <rect width="1600" height="1000" fill="#ffffff"/>
+  <text class="title" x="40" y="76">Engineering coordination</text>
+  <text class="heading" x="40" y="165">Evidence</text>
+  <text class="heading" x="410" y="165">Shared context</text>
+  <text class="heading" x="900" y="165">Autopilots</text>
+  <text class="heading" x="1280" y="165">Decision support</text>
+
+  <g id="evidence" aria-label="Approved engineering documents; source systems are not autonomously synchronized">
+    <rect class="source" x="40" y="210" width="290" height="390" rx="16"/>
+    <text x="64" y="260">Meetings</text>
+    <text x="64" y="315">Requirements</text>
+    <text x="64" y="370">Architecture</text>
+    <text x="64" y="425">Organization</text>
+    <text x="64" y="480">Repos · tests</text>
+    <text x="64" y="535">Incidents · lessons</text>
+    <path class="flow" d="M 330 350 H 410"/>
+  </g>
+
+  <g id="shared-context" aria-label="Authorized scoped shared memory with separate ontology, topic and graph views">
+    <rect class="wrapper" x="390" y="190" width="430" height="430" rx="18"/>
+    <rect class="memory" x="410" y="210" width="390" height="180" rx="14"/>
+    <text class="heading" x="434" y="251">Engineering memory</text>
+    <text x="434" y="289">Authorized corpus</text>
+    <text class="label" x="434" y="327">Common owner · program</text>
+    <text class="label" x="434" y="365">Citations · provenance</text>
+    <rect class="context" x="410" y="425" width="390" height="50" rx="10"/>
+    <text class="label" x="434" y="458">Ontology · local definitions</text>
+    <rect class="context" x="410" y="490" width="390" height="50" rx="10"/>
+    <text class="label" x="434" y="523">Topics · hierarchies</text>
+    <rect class="context" x="410" y="555" width="390" height="50" rx="10"/>
+    <text class="label" x="434" y="588">Graph · dedicated scopes</text>
+  </g>
+
+  <g id="retrieval" aria-label="Read-only authorized context reuse by all three instances">
+    <path d="M 820 300 H 850 M 850 235 V 645" fill="none" stroke="#287659" stroke-width="3"/>
+    <path class="flow" d="M 850 235 H 900"/>
+    <path class="flow" d="M 850 440 H 900"/>
+    <path class="flow" d="M 850 645 H 900"/>
+    <text class="label" x="670" y="661">Read + cite</text>
+  </g>
+
+  <g id="program-lane" aria-label="Program owner and reporting autopilot A; private owner-instance briefing format">
+    <rect class="agent" x="900" y="190" width="250" height="110" rx="14"/>
+    <text class="heading" x="922" y="230">Autopilot A</text>
+    <path class="lock" d="M 930 260 V 251 H 942 V 260"/>
+    <rect class="lock" x="928" y="260" width="18" height="17" rx="3"/>
+    <text class="label" x="958" y="277">Format</text>
+    <path class="report" d="M 1150 230 H 1280"/>
+    <text class="label" x="1172" y="217">Options</text>
+    <path class="feedback" d="M 1280 275 H 1150"/>
+    <text class="label" x="1179" y="263">Goals</text>
+    <rect class="human" x="1280" y="190" width="280" height="110" rx="14"/>
+    <text class="label" x="1302" y="228">Program owner</text>
+    <text class="outcome" x="1302" y="273">Delivery tradeoffs</text>
+  </g>
+
+  <g id="engineering-lane" aria-label="Engineering owner and reporting autopilot B; private owner-instance briefing format">
+    <rect class="agent" x="900" y="395" width="250" height="110" rx="14"/>
+    <text class="heading" x="922" y="435">Autopilot B</text>
+    <path class="lock" d="M 930 465 V 456 H 942 V 465"/>
+    <rect class="lock" x="928" y="465" width="18" height="17" rx="3"/>
+    <text class="label" x="958" y="482">Format</text>
+    <path class="report" d="M 1150 435 H 1280"/>
+    <path class="feedback" d="M 1280 480 H 1150"/>
+    <rect class="human" x="1280" y="395" width="280" height="110" rx="14"/>
+    <text class="label" x="1302" y="433">Engineering owner</text>
+    <text class="outcome" x="1302" y="478">Change impact</text>
+  </g>
+
+  <g id="release-lane" aria-label="Release owner and reporting autopilot C; private owner-instance briefing format">
+    <rect class="agent" x="900" y="600" width="250" height="110" rx="14"/>
+    <text class="heading" x="922" y="640">Autopilot C</text>
+    <path class="lock" d="M 930 670 V 661 H 942 V 670"/>
+    <rect class="lock" x="928" y="670" width="18" height="17" rx="3"/>
+    <text class="label" x="958" y="687">Format</text>
+    <path class="report" d="M 1150 640 H 1280"/>
+    <path class="feedback" d="M 1280 685 H 1150"/>
+    <rect class="human" x="1280" y="600" width="280" height="110" rx="14"/>
+    <text class="label" x="1302" y="638">Release owner</text>
+    <text class="outcome" x="1302" y="683">Release risk</text>
+  </g>
+
+  <g id="curation-loop" aria-label="Conceptual instance proposal, human approval and explicit operator publication back to shared memory">
+    <path class="proposal" d="M 900 285 H 875 V 705 H 680 V 735"/>
+    <text class="label" x="525" y="693">Lesson / rationale</text>
+    <rect class="human" x="500" y="735" width="360" height="90" rx="14"/>
+    <text class="heading" x="524" y="772">Human review</text>
+    <text class="label" x="524" y="805">Sanitize · approve scope</text>
+    <path class="feedback" d="M 500 780 H 400"/>
+    <rect class="memory" x="40" y="735" width="360" height="90" rx="14"/>
+    <text class="heading" x="64" y="772">Curated publication</text>
+    <text class="label" x="64" y="805">Operator · Markdown</text>
+    <path class="flow" d="M 220 735 V 650 H 370 V 350 H 410"/>
+  </g>
+
+  <g id="legend" aria-label="Solid source-supported read and manual flows; dashed proposed automation; lock private scoped preferences">
+    <path class="flow" d="M 40 858 H 93"/>
+    <text class="label" x="108" y="866">Read / manual flow</text>
+    <path class="proposal" d="M 440 858 H 493"/>
+    <text class="label" x="508" y="866">Proposed automation</text>
+    <path class="lock" d="M 869 848 V 839 H 881 V 848"/>
+    <rect class="lock" x="867" y="848" width="18" height="17" rx="3"/>
+    <text class="label" x="902" y="866">Private preference</text>
+  </g>
+
+  <g id="company-leverage" aria-label="Intended company-wide benefits from authorized evidence reuse, not measured results">
+    <text class="heading" x="40" y="903">Company leverage</text>
+    <rect class="context" x="40" y="922" width="360" height="48" rx="10"/>
+    <text class="label" x="62" y="954">Reusable rationale</text>
+    <rect class="context" x="425" y="922" width="360" height="48" rx="10"/>
+    <text class="label" x="447" y="954">Earlier risk discovery</text>
+    <rect class="context" x="810" y="922" width="360" height="48" rx="10"/>
+    <text class="label" x="832" y="954">Fewer repeat analyses</text>
+    <rect class="context" x="1195" y="922" width="365" height="48" rx="10"/>
+    <text class="label" x="1217" y="954">Faster handoffs</text>
+  </g>
+  <text class="caption" x="1402" y="994">Operating model</text>
+</svg>

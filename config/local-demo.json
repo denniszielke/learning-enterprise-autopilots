@@ -1,0 +1,27 @@
+{
+  "program": "aurora-program",
+  "tool_budget": 12,
+  "private_memory": {
+    "endpoint_env": "FOUNDRY_PROJECT_ENDPOINT",
+    "store_env": "FOUNDRY_MEMORY_STORE_NAME",
+    "token_env": "FOUNDRY_ACCESS_TOKEN",
+    "namespace": "program-coordinator",
+    "api_version": "v1",
+    "timeout_seconds": 30
+  },
+  "instances": {
+    "atlas-primary": {"owner": "owner-atlas", "agent": "agent-atlas"},
+    "atlas-secondary": {"owner": "owner-atlas", "agent": "agent-atlas-secondary"},
+    "boreal-primary": {"owner": "owner-boreal", "agent": "agent-boreal"}
+  },
+  "user_grants": {
+    "owner-atlas": ["shared-status", "atlas-risk", "agent-withheld", "scenario-withheld"],
+    "owner-boreal": ["shared-status", "boreal-risk"]
+  },
+  "agent_grants": {
+    "agent-atlas": ["shared-status", "atlas-risk", "scenario-withheld"],
+    "agent-atlas-secondary": ["shared-status", "atlas-risk", "scenario-withheld"],
+    "agent-boreal": ["shared-status", "boreal-risk", "atlas-risk"]
+  },
+  "scenario_grants": ["shared-status", "atlas-risk", "boreal-risk", "agent-withheld"]
+}

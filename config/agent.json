@@ -1,0 +1,37 @@
+{
+  "namespace": "program-coordinator",
+  "model_env": "ModelDeployment",
+  "timeout_seconds": 90,
+  "poll_interval_seconds": 1,
+  "max_polls": 60,
+  "max_model_requests": 8,
+  "max_tool_calls": 12,
+  "instances": {
+    "atlas-primary": {"owner": "owner-atlas", "agent": "agent-atlas"},
+    "atlas-secondary": {"owner": "owner-atlas", "agent": "agent-atlas-secondary"},
+    "boreal-primary": {"owner": "owner-boreal", "agent": "agent-boreal"}
+  },
+  "user_grants": {
+    "owner-atlas": ["private_memory", "work_iq", "web_iq", "teams_read", "email_read", "teams_draft", "email_draft", "shared_knowledge_search", "ontology_read", "topics_read", "knowledge_graph_query"],
+    "owner-boreal": ["private_memory", "work_iq", "web_iq", "teams_read", "email_read", "teams_draft", "email_draft", "shared_knowledge_search", "ontology_read", "topics_read", "knowledge_graph_query"]
+  },
+  "agent_grants": {
+    "agent-atlas": ["private_memory", "work_iq", "web_iq", "teams_read", "email_read", "teams_draft", "email_draft", "shared_knowledge_search", "ontology_read", "topics_read", "knowledge_graph_query"],
+    "agent-atlas-secondary": ["private_memory", "work_iq", "web_iq", "teams_read", "email_read", "teams_draft", "email_draft", "shared_knowledge_search", "ontology_read", "topics_read", "knowledge_graph_query"],
+    "agent-boreal": ["private_memory", "work_iq", "web_iq", "teams_read", "email_read", "teams_draft", "email_draft", "shared_knowledge_search", "ontology_read", "topics_read", "knowledge_graph_query"]
+  },
+  "scenario_grants": ["private_memory", "work_iq", "web_iq", "teams_read", "email_read", "teams_draft", "email_draft", "shared_knowledge_search", "ontology_read", "topics_read", "knowledge_graph_query"],
+  "collaboration": {"host": "disabled", "outbound": false},
+  "work_iq": false,
+  "web_iq": false,
+  "read_sources": {"ontology": true, "instances": {}},
+  "private_memory_read_default": true,
+  "private_memory": {
+    "endpoint_env": "FOUNDRY_PROJECT_ENDPOINT",
+    "store_env": "FOUNDRY_MEMORY_STORE_NAME",
+    "token_env": "FOUNDRY_ACCESS_TOKEN",
+    "namespace": "program-coordinator",
+    "api_version": "v1",
+    "timeout_seconds": 30
+  }
+}

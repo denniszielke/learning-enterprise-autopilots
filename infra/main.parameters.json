@@ -1,0 +1,50 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location": {"value": "swedencentral"},
+    "accountName": {"value": "replace-with-unique-foundry-name"},
+    "projectName": {"value": "program-coordinator"},
+    "searchServiceName": {"value": "replace-with-unique-search-name"},
+    "containerRegistryName": {"value": "replacewithuniqueregistryname"},
+    "containerRegistrySku": {"value": "Basic"},
+    "registryPublisherPrincipalId": {"value": ""},
+    "registryPublisherPrincipalType": {"value": "User"},
+    "registryBuildPrincipalId": {"value": ""},
+    "registryBuildPrincipalType": {"value": "User"},
+    "chatModel": {
+      "value": {
+        "name": "gpt-4.1-mini",
+        "version": "2025-04-14",
+        "sku": "GlobalStandard",
+        "capacity": 1
+      }
+    },
+    "embeddingModel": {
+      "value": {
+        "name": "text-embedding-3-small",
+        "version": "1",
+        "sku": "Standard",
+        "capacity": 1
+      }
+    },
+    "searchSku": {"value": "basic"},
+    "knowledgeSearch": {"value": {"mode": "disabled"}},
+    "knowledgeSetupPrincipalId": {"value": ""},
+    "knowledgeSetupPrincipalType": {"value": "User"},
+    "memoryStoreName": {"value": "program-coordinator-private"},
+    "localPrincipalId": {"value": ""},
+    "localPrincipalType": {"value": "User"},
+    "deploymentSetupPrincipalId": {"value": ""},
+    "deploymentSetupPrincipalType": {"value": "User"},
+    "hostedRuntimePrincipalId": {"value": ""},
+    "hostedAuthVaultName": {"value": ""},
+    "readIndexNamesJson": {"value": "[]"},
+    "continuationIndexName": {"value": "autopilot-continuations"},
+    "continuationPrincipalId": {"value": ""},
+    "continuationPrincipalType": {"value": "User"},
+    "continuationSetupPrincipalId": {"value": ""},
+    "continuationSetupPrincipalType": {"value": "User"},
+    "tags": {"value": {"purpose": "synthetic-autopilot-demo"}}
+  }
+}

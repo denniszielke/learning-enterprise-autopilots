@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=https://aka.ms/azure.yaml.json
+name: learning-enterprise-autopilots
+infra:
+  provider: bicep
+  path: infra
+  module: azd
+# Infrastructure only; scripts.package_application owns offline source/context
+# packaging, not an azd service. No hosted workload or image build is declared.
+# Connections/Memory/images/hosted lifecycle are explicit Python azd exec phases.
+# Their source-adopted SDK operations remain package/image admission-gated.
+hooks:
+  preprovision:
+    shell: sh
+    run: python -m scripts.deployment_preflight
+    interactive: false
+    continueOnError: false

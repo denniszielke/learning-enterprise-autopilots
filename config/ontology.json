@@ -1,0 +1,359 @@
+{
+  "@context": {
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "ex": "https://schema.search.azure.com/enterprise-collaboration#"
+  },
+  "@graph": [
+    {
+      "@id": "ex:Team",
+      "@type": "owl:Class",
+      "rdfs:comment": "An organizational team responsible for software projects, collaborative workflows, and incident response."
+    },
+    {
+      "@id": "ex:Person",
+      "@type": "owl:Class",
+      "rdfs:comment": "An individual who participates in a team, contributes to projects, authors documents or changes, and reviews work."
+    },
+    {
+      "@id": "ex:Agent",
+      "@type": "owl:Class",
+      "rdfs:comment": "An AI or automation agent assigned to a team or project that assists people, executes workflows, and proposes work using authorized tools."
+    },
+    {
+      "@id": "ex:Tools",
+      "@type": "owl:Class",
+      "rdfs:comment": "A software tool, integration, or tool collection used by people, agents, and workflows for engineering collaboration. This type describes a resource, not permission to invoke it."
+    },
+    {
+      "@id": "ex:Workflow",
+      "@type": "owl:Class",
+      "rdfs:comment": "A repeatable collaboration or engineering process with participants, tools, triggers, and outputs, such as planning, code review, testing, or release."
+    },
+    {
+      "@id": "ex:Document",
+      "@type": "owl:Class",
+      "rdfs:comment": "A project artifact containing engineering knowledge, such as a design, meeting record, specification, decision, runbook, or incident review."
+    },
+    {
+      "@id": "ex:Project",
+      "@type": "owl:Class",
+      "rdfs:comment": "A software engineering initiative with accountable teams, contributors, requirements, repositories, workflows, and deployment outcomes."
+    },
+    {
+      "@id": "ex:Change",
+      "@type": "owl:Class",
+      "rdfs:comment": "A proposed or recorded code, configuration, or documentation modification that can be reviewed, tested, deployed, or used to resolve an incident."
+    },
+    {
+      "@id": "ex:Event",
+      "@type": "owl:Class",
+      "rdfs:comment": "A recorded occurrence or notification, such as a pull request update, build completion, deployment result, or collaboration signal, that can trigger a workflow."
+    },
+    {
+      "@id": "ex:Repository",
+      "@type": "owl:Class",
+      "rdfs:comment": "A version-controlled collection of project source code, configuration, documents, tests, and change history."
+    },
+    {
+      "@id": "ex:Deployment",
+      "@type": "owl:Class",
+      "rdfs:comment": "A release or rollout of project changes to an execution environment, with traceable changes, outcomes, and emitted events."
+    },
+    {
+      "@id": "ex:Requirements",
+      "@type": "owl:Class",
+      "rdfs:comment": "A requirement or requirement set defining a project's expected behavior, constraints, or acceptance criteria and traceable to implementation and verification."
+    },
+    {
+      "@id": "ex:Tests",
+      "@type": "owl:Class",
+      "rdfs:comment": "A test case, suite, or verification artifact that checks requirements and changes and can be run by an engineering workflow."
+    },
+    {
+      "@id": "ex:Incident",
+      "@type": "owl:Class",
+      "rdfs:comment": "An operational failure or disruption affecting a project, investigated and resolved through accountable teams, deployment evidence, changes, and documentation."
+    },
+    {
+      "@id": "ex:MEMBER_OF_TEAM",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Person"},
+      "rdfs:range": {"@id": "ex:Team"},
+      "rdfs:comment": "Links a person to their team. Extract Person-MEMBER_OF_TEAM->Team; never reverse these endpoint roles."
+    },
+    {
+      "@id": "ex:OWNS_PROJECT",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Team"},
+      "rdfs:range": {"@id": "ex:Project"},
+      "rdfs:comment": "Links a team to a project for which it is accountable. Extract Team-OWNS_PROJECT->Project; never reverse these endpoint roles."
+    },
+    {
+      "@id": "ex:CONTRIBUTES_TO_PROJECT",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Person"},
+      "rdfs:range": {"@id": "ex:Project"},
+      "rdfs:comment": "Links a person to a project they contribute to. Extract Person-CONTRIBUTES_TO_PROJECT->Project; never reverse these endpoint roles."
+    },
+    {
+      "@id": "ex:ASSIGNED_TO_TEAM",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Agent"},
+      "rdfs:range": {"@id": "ex:Team"},
+      "rdfs:comment": "Links an agent to its assigned team. Extract Agent-ASSIGNED_TO_TEAM->Team; this does not grant permissions."
+    },
+    {
+      "@id": "ex:ASSISTS_PERSON",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Agent"},
+      "rdfs:range": {"@id": "ex:Person"},
+      "rdfs:comment": "Links an agent to a person it assists. Extract Agent-ASSISTS_PERSON->Person; never reverse these endpoint roles."
+    },
+    {
+      "@id": "ex:WORKS_ON_PROJECT",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Agent"},
+      "rdfs:range": {"@id": "ex:Project"},
+      "rdfs:comment": "Links an agent to a project it supports. Extract Agent-WORKS_ON_PROJECT->Project; this does not imply unrestricted project access."
+    },
+    {
+      "@id": "ex:AGENT_USES_TOOL",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Agent"},
+      "rdfs:range": {"@id": "ex:Tools"},
+      "rdfs:comment": "Links an agent to a tool it uses. Extract Agent-AGENT_USES_TOOL->Tools; record usage, not authorization."
+    },
+    {
+      "@id": "ex:PERSON_USES_TOOL",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Person"},
+      "rdfs:range": {"@id": "ex:Tools"},
+      "rdfs:comment": "Links a person to a tool used for engineering collaboration. Extract Person-PERSON_USES_TOOL->Tools."
+    },
+    {
+      "@id": "ex:WORKFLOW_USES_TOOL",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Workflow"},
+      "rdfs:range": {"@id": "ex:Tools"},
+      "rdfs:comment": "Links a workflow to a tool it uses. Extract Workflow-WORKFLOW_USES_TOOL->Tools."
+    },
+    {
+      "@id": "ex:USES_WORKFLOW",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Project"},
+      "rdfs:range": {"@id": "ex:Workflow"},
+      "rdfs:comment": "Links a project to an engineering or collaboration workflow. Extract Project-USES_WORKFLOW->Workflow."
+    },
+    {
+      "@id": "ex:PARTICIPATES_IN_WORKFLOW",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Person"},
+      "rdfs:range": {"@id": "ex:Workflow"},
+      "rdfs:comment": "Links a person to a workflow they participate in. Extract Person-PARTICIPATES_IN_WORKFLOW->Workflow."
+    },
+    {
+      "@id": "ex:EXECUTES_WORKFLOW",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Agent"},
+      "rdfs:range": {"@id": "ex:Workflow"},
+      "rdfs:comment": "Links an agent to a workflow it executes within its authorization. Extract Agent-EXECUTES_WORKFLOW->Workflow."
+    },
+    {
+      "@id": "ex:PRODUCES_DOCUMENT",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Workflow"},
+      "rdfs:range": {"@id": "ex:Document"},
+      "rdfs:comment": "Links a workflow to a document it produces. Extract Workflow-PRODUCES_DOCUMENT->Document."
+    },
+    {
+      "@id": "ex:DESCRIBES_PROJECT",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Document"},
+      "rdfs:range": {"@id": "ex:Project"},
+      "rdfs:comment": "Links a document to the project it describes. Extract Document-DESCRIBES_PROJECT->Project."
+    },
+    {
+      "@id": "ex:AUTHORS_DOCUMENT",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Person"},
+      "rdfs:range": {"@id": "ex:Document"},
+      "rdfs:comment": "Links a person to a document they authored. Extract Person-AUTHORS_DOCUMENT->Document."
+    },
+    {
+      "@id": "ex:GENERATES_DOCUMENT",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Agent"},
+      "rdfs:range": {"@id": "ex:Document"},
+      "rdfs:comment": "Links an agent to a document it generated. Extract Agent-GENERATES_DOCUMENT->Document; do not attribute human approval without evidence."
+    },
+    {
+      "@id": "ex:HAS_REPOSITORY",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Project"},
+      "rdfs:range": {"@id": "ex:Repository"},
+      "rdfs:comment": "Links a project to its source repository. Extract Project-HAS_REPOSITORY->Repository."
+    },
+    {
+      "@id": "ex:CONTAINS_CHANGE",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Repository"},
+      "rdfs:range": {"@id": "ex:Change"},
+      "rdfs:comment": "Links a repository to a recorded or proposed change. Extract Repository-CONTAINS_CHANGE->Change."
+    },
+    {
+      "@id": "ex:AUTHORS_CHANGE",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Person"},
+      "rdfs:range": {"@id": "ex:Change"},
+      "rdfs:comment": "Links a person to a change they authored. Extract Person-AUTHORS_CHANGE->Change."
+    },
+    {
+      "@id": "ex:PROPOSES_CHANGE",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Agent"},
+      "rdfs:range": {"@id": "ex:Change"},
+      "rdfs:comment": "Links an agent to a change it proposes. Extract Agent-PROPOSES_CHANGE->Change; a proposal is not an approved or applied change."
+    },
+    {
+      "@id": "ex:APPROVED_BY",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Change"},
+      "rdfs:range": {"@id": "ex:Person"},
+      "rdfs:comment": "Links a change to the person who explicitly approved it. Extract Change-APPROVED_BY->Person; never infer approval from authorship."
+    },
+    {
+      "@id": "ex:IMPLEMENTS_REQUIREMENT",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Change"},
+      "rdfs:range": {"@id": "ex:Requirements"},
+      "rdfs:comment": "Links a change to a requirement it implements. Extract Change-IMPLEMENTS_REQUIREMENT->Requirements."
+    },
+    {
+      "@id": "ex:SPECIFIED_IN_DOCUMENT",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Requirements"},
+      "rdfs:range": {"@id": "ex:Document"},
+      "rdfs:comment": "Links requirements to their specification document. Extract Requirements-SPECIFIED_IN_DOCUMENT->Document."
+    },
+    {
+      "@id": "ex:BELONGS_TO_PROJECT",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Requirements"},
+      "rdfs:range": {"@id": "ex:Project"},
+      "rdfs:comment": "Links requirements to the project they constrain. Extract Requirements-BELONGS_TO_PROJECT->Project."
+    },
+    {
+      "@id": "ex:VALIDATES_REQUIREMENT",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Tests"},
+      "rdfs:range": {"@id": "ex:Requirements"},
+      "rdfs:comment": "Links tests to requirements they verify. Extract Tests-VALIDATES_REQUIREMENT->Requirements; test coverage is not evidence of a passing run."
+    },
+    {
+      "@id": "ex:VERIFIES_CHANGE",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Tests"},
+      "rdfs:range": {"@id": "ex:Change"},
+      "rdfs:comment": "Links tests to a change they check. Extract Tests-VERIFIES_CHANGE->Change."
+    },
+    {
+      "@id": "ex:RUNS_TESTS",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Workflow"},
+      "rdfs:range": {"@id": "ex:Tests"},
+      "rdfs:comment": "Links a workflow to tests it runs. Extract Workflow-RUNS_TESTS->Tests; distinguish execution from a successful result."
+    },
+    {
+      "@id": "ex:INCLUDES_CHANGE",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Deployment"},
+      "rdfs:range": {"@id": "ex:Change"},
+      "rdfs:comment": "Links a deployment to an included change. Extract Deployment-INCLUDES_CHANGE->Change; never reverse these endpoint roles."
+    },
+    {
+      "@id": "ex:TARGETS_PROJECT",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Deployment"},
+      "rdfs:range": {"@id": "ex:Project"},
+      "rdfs:comment": "Links a deployment to the project it releases. Extract Deployment-TARGETS_PROJECT->Project."
+    },
+    {
+      "@id": "ex:CREATES_DEPLOYMENT",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Workflow"},
+      "rdfs:range": {"@id": "ex:Deployment"},
+      "rdfs:comment": "Links a release workflow to its deployment. Extract Workflow-CREATES_DEPLOYMENT->Deployment."
+    },
+    {
+      "@id": "ex:DEPLOYMENT_EMITS_EVENT",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Deployment"},
+      "rdfs:range": {"@id": "ex:Event"},
+      "rdfs:comment": "Links a deployment to an event it emits. Extract Deployment-DEPLOYMENT_EMITS_EVENT->Event."
+    },
+    {
+      "@id": "ex:REPOSITORY_EMITS_EVENT",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Repository"},
+      "rdfs:range": {"@id": "ex:Event"},
+      "rdfs:comment": "Links a repository to a change or review notification it emits. Extract Repository-REPOSITORY_EMITS_EVENT->Event."
+    },
+    {
+      "@id": "ex:TRIGGERED_BY_EVENT",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Workflow"},
+      "rdfs:range": {"@id": "ex:Event"},
+      "rdfs:comment": "Links a workflow to the event that triggered it. Extract Workflow-TRIGGERED_BY_EVENT->Event; never reverse these endpoint roles."
+    },
+    {
+      "@id": "ex:AFFECTS_PROJECT",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Incident"},
+      "rdfs:range": {"@id": "ex:Project"},
+      "rdfs:comment": "Links an incident to an affected project. Extract Incident-AFFECTS_PROJECT->Project."
+    },
+    {
+      "@id": "ex:CAUSED_BY_DEPLOYMENT",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Incident"},
+      "rdfs:range": {"@id": "ex:Deployment"},
+      "rdfs:comment": "Links an incident to a deployment identified as its cause. Extract Incident-CAUSED_BY_DEPLOYMENT->Deployment; temporal coincidence alone is not causation."
+    },
+    {
+      "@id": "ex:RESOLVED_BY_CHANGE",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Incident"},
+      "rdfs:range": {"@id": "ex:Change"},
+      "rdfs:comment": "Links an incident to a change that resolved it. Extract Incident-RESOLVED_BY_CHANGE->Change."
+    },
+    {
+      "@id": "ex:RESPONDS_TO_INCIDENT",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Team"},
+      "rdfs:range": {"@id": "ex:Incident"},
+      "rdfs:comment": "Links a team to an incident it responds to. Extract Team-RESPONDS_TO_INCIDENT->Incident."
+    },
+    {
+      "@id": "ex:RECORDS_INCIDENT",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Document"},
+      "rdfs:range": {"@id": "ex:Incident"},
+      "rdfs:comment": "Links a runbook, review, or incident record to an incident it documents. Extract Document-RECORDS_INCIDENT->Incident."
+    },
+    {
+      "@id": "ex:DEPENDS_ON_PROJECT",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Project"},
+      "rdfs:range": {"@id": "ex:Project"},
+      "rdfs:comment": "Links a project to another project it depends on. Extract Project-DEPENDS_ON_PROJECT->Project; do not infer the reverse dependency."
+    },
+    {
+      "@id": "ex:INTEGRATES_WITH_REPOSITORY",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {"@id": "ex:Tools"},
+      "rdfs:range": {"@id": "ex:Repository"},
+      "rdfs:comment": "Links a tool to a repository it integrates with. Extract Tools-INTEGRATES_WITH_REPOSITORY->Repository; integration does not grant access."
+    }
+  ]
+}

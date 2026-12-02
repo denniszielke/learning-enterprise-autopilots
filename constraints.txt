@@ -1,0 +1,6 @@
+# Required SDK and OKF YAML dependencies are declared in pyproject.toml, but no versions or
+# artifacts are admitted/selected here. No build backend/install workflow is admitted.
+# Publication must be before 2026-11-19T00:00:00Z (all November 18 UTC allowed).
+# Missing/ambiguous evidence and yanked versions/artifacts fail closed.
+# Complete authentic direct/transitive/build acquisition evidence remains absent.
+# No constraint, config boolean or JSON graph assertion authorizes installation.

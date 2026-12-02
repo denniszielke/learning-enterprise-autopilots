@@ -1,0 +1,23 @@
+{
+  "assignment_cast_snapshots": {
+    "team-setup-r2-2026-11-25T12:36:35.095Z": {
+      "created_at": "2026-11-25T12:36:35.095Z",
+      "agents": [
+        "lead",
+        "agents",
+        "frontend",
+        "infra",
+        "tester"
+      ],
+      "universe": "descriptive"
+    }
+  },
+  "universe_usage_history": [
+    {
+      "universe": "descriptive",
+      "used_at": "2026-11-25T12:36:35.095Z"
+    }
+  ],
+  "transaction_id": "ff3111a7-f0cc-4657-8aa0-6553e7de10c6",
+  "registry_revision": 2
+}

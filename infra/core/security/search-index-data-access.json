@@ -1,0 +1,31 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "searchServiceName": {"type": "string", "minLength": 2, "maxLength": 60},
+    "indexName": {"type": "string", "minLength": 2, "maxLength": 128},
+    "principalId": {"type": "string", "minLength": 1},
+    "principalType": {"type": "string", "allowedValues": ["User", "Group", "ServicePrincipal"]},
+    "roleName": {"type": "string", "defaultValue": "Search Index Data Contributor",
+                 "allowedValues": ["Search Index Data Contributor", "Search Index Data Reader"]}
+  },
+  "variables": {
+    "indexScope": "[format('Microsoft.Search/searchServices/{0}/indexes/{1}', parameters('searchServiceName'), parameters('indexName'))]",
+    "indexId": "[format('{0}/indexes/{1}', resourceId('Microsoft.Search/searchServices', parameters('searchServiceName')), parameters('indexName'))]",
+    "roleId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', if(equals(parameters('roleName'), 'Search Index Data Reader'), '1407120a-92aa-4202-b7e9-c0e197c71c8f', '8ebe5a00-799e-43f5-93ac-243d3dce84a7'))]"
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Authorization/roleAssignments",
+      "apiVersion": "2022-04-01",
+      "scope": "[variables('indexScope')]",
+      "name": "[guid(variables('indexId'), parameters('principalId'), variables('roleId'))]",
+      "properties": {
+        "principalId": "[parameters('principalId')]",
+        "principalType": "[parameters('principalType')]",
+        "roleDefinitionId": "[variables('roleId')]",
+        "description": "[if(equals(parameters('roleName'), 'Search Index Data Reader'), 'Trusted runtime; document read only in this configured index', 'Trusted continuation caller; document read/write in this index only')]"
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "autopilot-continuations",
+  "fields": [
+    {"name": "id", "type": "Edm.String", "key": true, "searchable": false, "retrievable": true},
+    {"name": "scope", "type": "Edm.String", "searchable": false, "retrievable": true},
+    {"name": "response_id", "type": "Edm.String", "searchable": false, "retrievable": true},
+    {"name": "policy", "type": "Edm.String", "searchable": false, "retrievable": true}
+  ]
+}

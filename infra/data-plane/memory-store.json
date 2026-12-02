@@ -1,0 +1,14 @@
+{
+  "name": "program-coordinator-private",
+  "definition": {
+    "kind": "default",
+    "chat_model": "memory-chat",
+    "embedding_model": "memory-embedding",
+    "options": {
+      "user_profile_enabled": true,
+      "chat_summary_enabled": false,
+      "procedural_memory_enabled": false,
+      "default_ttl_seconds": 2592000
+    }
+  }
+}

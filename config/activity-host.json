@@ -1,0 +1,17 @@
+{
+  "client_id": "00000000-0000-0000-0000-000000000001",
+  "tenant_id": "00000000-0000-0000-0000-000000000002",
+  "auth_handler": "AGENTIC",
+  "bindings": [
+    {
+      "tenant": "00000000-0000-0000-0000-000000000002",
+      "object_id": "00000000-0000-0000-0000-000000000003",
+      "caller_app": "00000000-0000-0000-0000-000000000004",
+      "owner": "owner-atlas",
+      "instance": "atlas-primary",
+      "recipient": "REPLACE-WITH-REGISTERED-BOT-RECIPIENT",
+      "channels": ["msteams", "agents:email", "agents:word", "agents:excel", "agents:powerpoint", "agents"],
+      "service_urls": ["https://REPLACE-WITH-TRUSTED-CHANNEL-SERVICE/"]
+    }
+  ]
+}

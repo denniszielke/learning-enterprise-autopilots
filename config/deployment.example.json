@@ -1,0 +1,44 @@
+{
+  "offline_example": true,
+  "schema_version": 1,
+  "name": "program-coordinator",
+  "images": {
+    "registry": "demoacr.azurecr.io",
+    "runtime_image": "demoacr.azurecr.io/runtime/python@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "output_image": "demoacr.azurecr.io/autopilot/program-coordinator:source-v1"
+  },
+  "image_digest": "",
+  "tenant_id": "00000000-0000-0000-0000-000000000002",
+  "cpu": "1",
+  "memory": "2Gi",
+  "channels": [],
+  "work_iq": false,
+  "work_iq_resource_app_id": "",
+  "bindings": [],
+  "runtime_sources": {
+    "ontology": true,
+    "instances": {
+      "atlas-primary": {"program": "atlas", "shared_owner": "owner-atlas", "corpora": ["engineering"]},
+      "atlas-secondary": {"program": "atlas", "shared_owner": "owner-atlas", "corpora": ["engineering"]},
+      "boreal-primary": {"program": "boreal", "shared_owner": "owner-boreal", "corpora": ["engineering"]}
+    }
+  },
+  "auth_secret": {
+    "vault_resource_id": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/demo/providers/Microsoft.KeyVault/vaults/demo-auth",
+    "vault_url": "https://demo-auth.vault.azure.net",
+    "name": "blueprint-auth",
+    "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "publish": {
+    "scope": "Personal",
+    "display_name": "Program Coordinator",
+    "app_version": "1.0.0",
+    "short_description": "Program coordination assistant",
+    "full_description": "Summaries and drafts for explicitly authorized program owners.",
+    "developer_name": "REPLACE",
+    "developer_website_url": "https://example.invalid",
+    "privacy_url": "https://example.invalid/privacy",
+    "terms_of_use_url": "https://example.invalid/terms"
+  },
+  "recovery": {"version": "", "session_id": ""}
+}

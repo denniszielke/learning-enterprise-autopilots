@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Graph Explorer</title>
+  <script>
+    (() => {
+      const param = new URLSearchParams(window.location.search).get("scoutTheme");
+      const theme =
+        param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">Graph Explorer</a>
+    <nav aria-label="Explorer views">
+      <a href="/" data-tab="search">Retrieval Explorer</a>
+      <a href="/topics" data-tab="topics">Topic Explorer</a>
+      <a href="/ontology" data-tab="ontology">Ontology Viewer</a>
+    </nav>
+    <span id="mode" class="badge">Connecting...</span>
+    <button id="theme" aria-label="Switch color theme" type="button">Theme</button>
+  </header>
+  <main>
+    <div id="notice" class="notice" role="status"></div>
+    <section id="search-view" aria-label="Retrieval Explorer">
+      <form id="query-form" class="panel">
+        <label for="query">Search your graph-based entries</label>
+        <div class="query-row">
+          <textarea id="query" rows="2" maxlength="4000" required
+                    placeholder="Ask a relationship question, explore themes, or search entries..."></textarea>
+          <button id="run-query" class="primary" type="submit">Run query</button>
+        </div>
+        <fieldset><legend>Retrieval methods</legend><div id="methods" class="method-list"></div></fieldset>
+      </form>
+      <div id="query-status" class="muted" role="status" aria-live="polite"></div>
+      <div id="results" class="results">
+        <div class="empty"><h1>Explore your knowledge graph</h1>
+          <p>Search entries or compare configured entity and topic retrieval methods side by side.</p>
+          <p class="muted">Results include source references and retrieval activity when returned by Search.</p>
+        </div>
+      </div>
+    </section>
+    <section id="topics-view" aria-label="Topic Explorer" hidden>
+      <div class="panel toolbar">
+        <label for="topic-filter">Search topics</label>
+        <input id="topic-filter" type="search" placeholder="Filter by topic name or description...">
+        <button id="expand-topics" type="button">Expand all</button>
+        <button id="collapse-topics" type="button">Collapse all</button>
+        <button id="reload-topics" type="button">Reload</button>
+      </div>
+      <p id="topic-status" class="muted" role="status"></p>
+      <div class="topic-layout">
+        <div class="panel"><div id="topic-tree"></div>
+          <button id="more-topics" type="button" hidden>Load more topics</button>
+        </div>
+        <aside class="panel" id="topic-details" aria-label="Topic details">
+          <h2>Topic details</h2><p class="muted">Select a topic to inspect its description and entries.</p>
+        </aside>
+      </div>
+    </section>
+    <section id="ontology-view" aria-label="Ontology Viewer" hidden>
+      <div class="panel toolbar">
+        <label for="ontology-filter">Find a type</label>
+        <input id="ontology-filter" type="search" placeholder="Filter node or directed edge types...">
+        <button id="zoom-out" type="button" aria-label="Zoom out">-</button>
+        <button id="fit-graph" type="button">Fit</button>
+        <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+        <button id="reload-ontology" type="button">Reload</button>
+      </div>
+      <p id="ontology-status" class="muted" role="status"></p>
+      <div class="ontology-layout">
+        <div class="panel graph-panel">
+          <svg id="ontology-svg" role="group" aria-label="Directed ontology graph">
+            <title>Ontology types and directed relationships</title>
+          </svg>
+          <p class="muted graph-help">Drag to pan. Use + / - to zoom. Select a type or directed relationship for details.</p>
+        </div>
+        <aside id="type-details" class="panel" aria-label="Type details">
+          <h2>Type details</h2><p class="muted">Select a node or directed edge to inspect its definition.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <noscript>This explorer requires JavaScript. Enable it to search and browse graph data.</noscript>
+</body>
+</html>

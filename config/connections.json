@@ -1,0 +1,6 @@
+{
+  "api_version": "2025-06-01",
+  "tools": [
+    {"adapter": "enterprise_memory", "type": "azure_ai_search", "connection_name": "shared-knowledge-search"}
+  ]
+}
