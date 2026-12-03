@@ -12,11 +12,10 @@ REST as a missing-SDK fallback. No SDKs were installed or live-tested.
 Safe current checks, no installs/cloud use:
 
 ```sh
-export PATH=/opt/homebrew/opt/python@3.13/libexec/bin:$PATH
 export PYTHONDONTWRITEBYTECODE=1
 python -m src.program_coordinator.app --validate-config
 python -m src.program_coordinator.activity_host --validate-config
-python -m scripts.package_policy  # expected dependencies_declared_acquisition_unverified, exit 1
+python -m scripts.package_policy  # expected dependencies_feed_approved, exit 0
 PYTHONPATH=tests python -m unittest test_sdk_runtime test_telemetry test_activity_host test_package_policy test_agent test_collaboration -q
 ```
 
@@ -333,13 +332,13 @@ No unpinning, installation, vendoring, cache imports or local fallback.
 From the repository root, use the existing plain Python; no installation:
 
 ```sh
-export PATH=/opt/homebrew/opt/python@3.13/libexec/bin:$PATH
 python -m unittest discover -s tests -q
 python -m compileall -q src tests
 python -m scripts.package_policy
 python -m src.program_coordinator.app --validate-config
-/Users/dennis/.azure/bin/bicep build infra/main.bicep --no-restore --stdout
-/Users/dennis/.azure/bin/bicep build infra/azd.bicep --no-restore --stdout
+BICEP_BIN="$(command -v bicep)"
+"$BICEP_BIN" build infra/main.bicep --no-restore --stdout
+"$BICEP_BIN" build infra/azd.bicep --no-restore --stdout
 ```
 
 The tests exercise actual serialized HTTP bodies/routes and response parsing,
@@ -392,7 +391,6 @@ service nor grants permissions, writes documents or changes the runtime.
 Set values only through a trusted shell or secret manager:
 
 ```sh
-export PATH=/opt/homebrew/opt/python@3.13/libexec/bin:$PATH
 export FOUNDRY_PROJECT_ENDPOINT='https://YOUR-RESOURCE.services.ai.azure.com/api/projects/YOUR-PROJECT'
 export ModelDeployment='memory-chat'
 export AZURE_AI_SEARCH_ENDPOINT='https://YOUR-SEARCH.search.windows.net'

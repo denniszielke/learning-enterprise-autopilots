@@ -25,7 +25,7 @@ SOURCE_FILES = (
     *(f"src/program_coordinator/{name}" for name in MODULES),
     "src/graph_ui/__init__.py", "src/graph_ui/contracts.py", "src/graph_ui/sdk.py",
     "config/ontology.json",
-    "scripts/package_policy.py", "pyproject.toml", "constraints.txt",
+    "scripts/package_policy.py", "pyproject.toml", "requirements.txt", "constraints.txt",
     "pip.conf", ".npmrc", "THIRD_PARTY_NOTICES",
 )
 REGISTRY = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\.azurecr\.io")
@@ -67,7 +67,7 @@ ENV HOST=0.0.0.0 PORT=8088 PYTHONPATH=/app PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUF
 COPY --chown=10001:10001 src/ ./src/
 COPY --chown=10001:10001 config/ontology.json ./config/ontology.json
 COPY --chown=10001:10001 scripts/package_policy.py ./scripts/package_policy.py
-COPY --chown=10001:10001 pyproject.toml constraints.txt pip.conf .npmrc THIRD_PARTY_NOTICES SOURCE_MANIFEST.json ./
+COPY --chown=10001:10001 pyproject.toml requirements.txt constraints.txt pip.conf .npmrc THIRD_PARTY_NOTICES SOURCE_MANIFEST.json ./
 USER 10001:10001
 EXPOSE 8088
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8088/readiness', timeout=3).close()"]

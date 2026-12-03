@@ -6,7 +6,8 @@
 **Configuration convention:** `.env` for local, non-secret environment selection; managed identity and a secret store for deployed secrets  
 **Target implementation repository:** `learning-enterprise-autopilots`  
 
-SOURCE CODE FOR AUTOPILOT example can be found here: /Users/dennis/hack/foundry-samples/samples/python/foundry-autopilot-agent
+SOURCE CODE FOR AUTOPILOT example can be found in an operator-provided checkout at:
+`<foundry-samples-checkout>/samples/python/foundry-autopilot-agent`
 
 
 ---
@@ -489,7 +490,8 @@ The paths below are the expected repository locations. Each artifact is version-
 
 The supplied public branch exposes no reusable implementation scaffold beyond a minimal repository marker. Therefore the first engineering deliverable is to bootstrap the following structure while preserving the repository name, Python-first approach, and environment-file convention.
 
-Here you can find and example repo with the desired structure: /Users/dennis/GitHub/foundry-performance
+Here you can find an example repo with the desired structure:
+`<foundry-performance-checkout>`
 ```text
 learning-enterprise-autopilots/
 ├── README.md
@@ -1034,4 +1036,5 @@ The project is complete when all of the following are demonstrated with retained
 - Work IQ API overview: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/api-overview
 - Web IQ overview: https://learn.microsoft.com/en-us/web-iq/overview
 - Reference repository: https://github.com/denniszielke/foundry-performance/tree/main
-SOURCE CODE FOR AUTOPILOT example can be found here: /Users/dennis/hack/foundry-samples/samples/python/foundry-autopilot-agent
+SOURCE CODE FOR AUTOPILOT example can be found in an operator-provided checkout at:
+`<foundry-samples-checkout>/samples/python/foundry-autopilot-agent`

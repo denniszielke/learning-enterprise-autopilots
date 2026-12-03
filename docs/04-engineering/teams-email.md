@@ -60,7 +60,7 @@ bindings. Arbitrary outgoing delivery additionally requires trusted approval.
 ## Exact sample mechanisms and official source evidence
 
 Local paths below are relative to the supplied
-`/Users/dennis/hack/foundry-samples/samples/python/foundry-autopilot-agent`;
+`<foundry-samples-checkout>/samples/python/foundry-autopilot-agent`;
 Python paths start with `src/hello_world_a365_agent/`.
 
 1. **Ordinary Teams Activity response:** `host_agent_server.py:292–332` constructs
@@ -327,7 +327,7 @@ refuses to run it with `activity_host_entrypoint_required`; use the host entrypo
 Missing/malformed config or outbound enabling still fails closed.
 
 ```sh
-PATH=/opt/homebrew/opt/python@3.13/libexec/bin:$PATH PYTHONDONTWRITEBYTECODE=1 \
+PYTHONDONTWRITEBYTECODE=1 \
   python -m src.program_coordinator.activity_host --validate-config
 # After trusted registry/auth setup AND SDK admission, NOT currently runnable:
 python -m src.program_coordinator.activity_host \
@@ -391,7 +391,7 @@ framework routing precedence or email transport.
 Shortest focused verification:
 
 ```sh
-PATH=/opt/homebrew/opt/python@3.13/libexec/bin:$PATH PYTHONDONTWRITEBYTECODE=1 \
+PYTHONDONTWRITEBYTECODE=1 \
   python -m unittest discover -s tests -p test_activity_host.py -q
 ```
 

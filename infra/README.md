@@ -262,7 +262,8 @@ First validate offline; no token acquisition, endpoint reads or network transpor
 
 ```sh
 python -m scripts.provision_search
-/Users/dennis/.azure/bin/bicep build infra/continuation-access.bicep --no-restore --stdout
+BICEP_BIN="$(command -v bicep)"
+"$BICEP_BIN" build infra/continuation-access.bicep --no-restore --stdout
 ```
 
 The dry-run emits `applied=false` and the actual create-only POST path/body. It is
@@ -360,7 +361,6 @@ skip flag. RBAC propagation can delay data-plane access after ARM completion.
 From the repository root:
 
 ```sh
-export PATH=/opt/homebrew/opt/python@3.13/libexec/bin:$PATH
 python -m unittest discover -s tests
 python -m scripts.provision_memory
 python -m scripts.provision_connections --validate-config
@@ -384,8 +384,7 @@ compatibility and privileged deployment approval are confirmed, use the
 extension or compiler install/download is part of this contract.
 
 ```sh
-export PATH=/opt/homebrew/opt/python@3.13/libexec/bin:$PATH
-export AZD_BICEP_TOOL_PATH=/Users/dennis/.azure/bin/bicep
+export AZD_BICEP_TOOL_PATH="$(command -v bicep)"
 azd auth login
 az login
 azd env new YOUR-ENVIRONMENT
@@ -699,6 +698,6 @@ hooks, but azd may create local environment state. Do not use `show`,
 Shortest complete parent validation command (from repository root):
 
 ```sh
-PATH=/opt/homebrew/opt/python@3.13/libexec/bin:$PATH python -m unittest discover -s tests
+python -m unittest discover -s tests
 ```
 

@@ -8,7 +8,7 @@
     "output_image": "demoacr.azurecr.io/autopilot/program-coordinator:source-v1"
   },
   "image_digest": "",
-  "tenant_id": "00000000-0000-0000-0000-000000000002",
+  "tenant_id": "00000000-0000-0000-0000-000000000000",
   "cpu": "1",
   "memory": "2Gi",
   "channels": [],

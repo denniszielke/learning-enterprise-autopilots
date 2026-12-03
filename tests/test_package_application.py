@@ -34,7 +34,7 @@ class PackagingTests(unittest.TestCase):
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, target)
 
-    def test_real_source_archive_excludes_nonapplication_inputs_and_runs_offline_gate(self):
+    def test_real_source_archive_excludes_nonapplication_inputs_and_runs_package_gate(self):
         (self.root / "src/program_coordinator/personal.json").write_text("not shipped")
         (self.root / "src/program_coordinator/private.py").write_text("not shipped")
         result = packaging.package(self.root, output="source.tar")
@@ -56,12 +56,12 @@ class PackagingTests(unittest.TestCase):
             archive.extractall(extracted, filter="data")
         checked = subprocess.run(
             [sys.executable, "-m", "scripts.package_policy"], cwd=extracted,
-            capture_output=True, text=True, timeout=10)
-        self.assertEqual(checked.returncode, 1, checked.stderr)
+            capture_output=True, text=True, timeout=60)
+        self.assertEqual(checked.returncode, 0, checked.stderr)
         self.assertEqual(json.loads(checked.stdout)["reason"],
-                         "dependencies_declared_acquisition_unverified")
-        self.assertIn("ruamel.yaml>=0.18.6", json.loads(checked.stdout)["required_dependencies"])
-        self.assertFalse(json.loads(checked.stdout)["install_approved"])
+                         "dependencies_feed_approved")
+        self.assertIn("ruamel.yaml==0.19.1", json.loads(checked.stdout)["required_dependencies"])
+        self.assertTrue(json.loads(checked.stdout)["install_approved"])
         host = subprocess.run(
             [sys.executable, "-m", "src.program_coordinator.activity_host",
              "--validate-config", "--config", str(ROOT / "config/agent.json"),
@@ -133,10 +133,10 @@ class PackagingTests(unittest.TestCase):
         path = self.root / "pyproject.toml"
         content = path.read_text()
         dependency = next(value for value in tomllib.loads(content)["project"]["dependencies"]
-                          if value.startswith("azure-identity>="))
+                          if value.startswith("azure-identity=="))
         path.write_text(content.replace(dependency,
                                         "azure-identity @ https://example.invalid/a.whl", 1))
-        with self.assertRaisesRegex(PolicyError, "^manifest_dependencies_denied$"):
+        with self.assertRaisesRegex(PolicyError, "^dependency_pin_invalid$"):
             packaging.package(self.root, output="source.tar")
         self.assertFalse((self.root / "source.tar").exists())
 

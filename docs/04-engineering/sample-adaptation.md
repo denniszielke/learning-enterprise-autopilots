@@ -57,9 +57,9 @@ remain reference evidence; current implementation/status is the matrix above.
 ## Source inspected
 
 Authoritative prior art supplied by the operator:
-`/Users/dennis/hack/foundry-samples/samples/python/foundry-autopilot-agent`.
+`<foundry-samples-checkout>/samples/python/foundry-autopilot-agent`.
 This was read locally, not replaced with another sample or transmitted externally.
-The source-repository `/Users/dennis/hack/foundry-samples/LICENSE` is MIT,
+The source-repository `<foundry-samples-checkout>/LICENSE` is MIT,
 copyright 2025 Microsoft Corporation; the original notice is retained in
 [THIRD_PARTY_NOTICES](../../THIRD_PARTY_NOTICES).
 No external SDK/helper code is vendored.
@@ -514,7 +514,7 @@ verified**. Existing tests exercise REST contracts, not admitted SDK APIs.
 Focused parent validation from the repository root (no installation):
 
 ```sh
-PATH=/opt/homebrew/opt/python@3.13/libexec/bin:$PATH PYTHONPATH=tests python -m unittest test_agent test_runtime test_memory -q
+PYTHONPATH=tests python -m unittest test_agent test_runtime test_memory -q
 ```
 
 Cycle 2 repeated that targeted suite: **59 passed**, exit 0. Offline

@@ -14,7 +14,7 @@ No installation, SDK runtime/type validation, cloud provisioning or live send
 was performed. No task scheduler, Graph sender or Agent Framework was invented.
 
 Source prefix **S** below is the exact application subtree:
-`/Users/dennis/hack/foundry-samples/samples/python/foundry-autopilot-agent/src/hello_world_a365_agent/`.
+`<foundry-samples-checkout>/samples/python/foundry-autopilot-agent/src/hello_world_a365_agent/`.
 Every original reference is `S/<file>:<original lines>`, not local line numbers.
 **Cycle2 current evidence:** the exact `host_agent_server.py` was read and its
 original physical lines checked with numbered output. It has **673 lines** and
@@ -300,7 +300,6 @@ a policy that prohibits all genuine future SDK graphs forever.
 Commands from this checkout; no install, authentication or cloud use:
 
 ```sh
-export PATH=/opt/homebrew/opt/python@3.13/libexec/bin:$PATH
 export PYTHONDONTWRITEBYTECODE=1
 python -m src.program_coordinator.app --validate-config
 python -m src.program_coordinator.activity_host --validate-config
@@ -413,7 +412,7 @@ trusted opt-in host config is required as well as admission/auth/registration.
 Shortest combined relevant validation covering changed integration and Infra packaging:
 
 ```sh
-PATH=/opt/homebrew/opt/python@3.13/libexec/bin:$PATH PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=tests python -m unittest test_sdk_runtime test_telemetry test_activity_host test_package_policy test_package_application -q
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=tests python -m unittest test_sdk_runtime test_telemetry test_activity_host test_package_policy test_package_application -q
 ```
 
 Remaining **source-level deltas**: authorized WPX document read/reply tool and
@@ -501,5 +500,5 @@ docs/04-engineering/developer-guide.md
 Shortest parent validation for this scope (the parent owns combined/full checks):
 
 ```sh
-PATH=/opt/homebrew/opt/python@3.13/libexec/bin:$PATH PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=tests python -m unittest test_activity_host test_agent -q
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=tests python -m unittest test_activity_host test_agent -q
 ```

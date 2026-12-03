@@ -189,10 +189,10 @@ From the repository root, use the single existing `.venv`/approved package rules
 without installation. The local commands below require neither auth nor Azure:
 
 ```sh
-export PATH=/Users/dennis/.azure/bin:/opt/homebrew/opt/python@3.13/libexec/bin:$PATH
+BICEP_BIN="$(command -v bicep)"
 python -m scripts.provision_knowledge --validate-config
-bicep build infra/main.bicep --no-restore --stdout >/dev/null
-bicep build infra/azd.bicep --no-restore --stdout >/dev/null
+"$BICEP_BIN" build infra/main.bicep --no-restore --stdout >/dev/null
+"$BICEP_BIN" build infra/azd.bicep --no-restore --stdout >/dev/null
 python -m unittest discover -s tests -p 'test_knowledge.py'
 ```
 

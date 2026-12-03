@@ -1,36 +1,31 @@
 [project]
 name = "learning-enterprise-autopilots"
 version = "0.1.0"
-description = "Admission-gated official SDK Autopilot with Search continuity and private memory"
+description = "Official SDK Autopilot with Search continuity and private memory"
 requires-python = ">=3.11"
-# Required API-source baselines, NOT admitted/installed package selections.
-# The complete compatible graph, original publication and exact-feed artifacts
-# remain unverifiable. Do not install this project until acquisition is verified.
 dependencies = [
-    # OKF YAML 1.2 safe parser API baseline only; NOT selected/admitted/installed.
-    "ruamel.yaml>=0.18.6",
-    "azure-ai-projects>=2.11.0",
-    "azure-identity>=1.25.1",
-    "azure-mgmt-cognitiveservices>=13.7.0",
-    "azure-keyvault-secrets>=4.10.0",
-    "azure-mgmt-applicationinsights>=4.1.0",
-    "azure-mgmt-authorization>=4.0.0",
+    "ruamel.yaml==0.19.1",
+    "azure-ai-projects==2.11.0",
+    "azure-identity==1.27.0",
+    "azure-mgmt-cognitiveservices==15.0.0",
+    "azure-keyvault-secrets==4.12.0",
+    "azure-mgmt-applicationinsights==4.1.0",
+    "azure-mgmt-authorization==4.0.0",
     "azure-mgmt-containerregistry==10.3.0",
-    "azure-containerregistry>=1.2.0",
-    "azure-storage-blob>=12.26.0",
-    "msgraph-sdk>=1.0.0",
-    # Current Learn preview overview's source baseline; not an admitted selection.
+    "azure-containerregistry==1.2.0",
+    "azure-storage-blob==12.31.1",
+    "msgraph-sdk==1.65.0",
     "azure-search-documents==12.2.0b1",
-    "openai>=2.8.1",
-    "aiohttp>=3.10",
-    "microsoft-agents-hosting-aiohttp>=1.9.0",
-    "microsoft-agents-hosting-core>=1.9.0",
-    "microsoft-agents-authentication-msal>=1.9.0",
-    "microsoft-agents-activity>=1.9.0",
-    "microsoft-agents-a365-notifications>=2.0.0",
-    "azure-monitor-opentelemetry>=1.6.0",
-    "azure-core-tracing-opentelemetry>=1.0.0b12",
-    "opentelemetry-api>=1.31.0",
-    "opentelemetry-sdk>=1.31.0",
-    "opentelemetry-instrumentation-httpx>=0.52b0",
+    "openai==3.55.1",
+    "aiohttp==3.14.5",
+    "microsoft-agents-hosting-aiohttp==1.9.0",
+    "microsoft-agents-hosting-core==1.9.0",
+    "microsoft-agents-authentication-msal==1.9.0",
+    "microsoft-agents-activity==1.9.0",
+    "microsoft-agents-a365-notifications==2.0.0",
+    "azure-monitor-opentelemetry==1.8.12",
+    "azure-core-tracing-opentelemetry==1.0.0b13",
+    "opentelemetry-api==1.45.2",
+    "opentelemetry-sdk==1.45.2",
+    "opentelemetry-instrumentation-httpx==0.66b2",
 ]

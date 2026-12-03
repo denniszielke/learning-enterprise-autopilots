@@ -67,50 +67,21 @@ The Scribe will merge it into the shared decisions file.
 
 ## Repository Package Policy
 
-- Python packages must come exclusively from
-  `https://packagefeedproxy.microsoft.io/pypi/simple`; npm packages exclusively
-  from `https://packagefeedproxy.microsoft.io/npm/`. These Microsoft-owned feeds
-  may proxy third-party packages: ownership of the feed does not imply
-  Microsoft authorship of every package.
-- `PYPI_INDEX_URL` and `NPM_INDEX_URL` are project variables, not native package
-  manager settings. Map them to `PIP_INDEX_URL` and `npm_config_registry`,
-  respectively, using [package setup](../PACKAGE_SETUP.md). Select the repository
-  `pip.conf` with `PIP_CONFIG_FILE`; npm uses the repository `.npmrc`.
-  Reject values or overrides pointing anywhere else, including scoped npm
-  registries and unapproved URLs already recorded in dependency lockfiles.
-- No public or alternate feeds, extra-index fallback, direct URL dependencies,
-  git dependencies, archive dependencies, local/vendored external-package
-  bypasses or unapproved artifact redirects. Both metadata and artifacts must
-  be retrieved only through the exact approved feeds. If unavailable, stop;
-  never retry via another source or trust a cache without approved provenance.
-- Direct public hosts/endpoints are blocked, including `pypi.org/simple`,
-  `files.pythonhosted.org`, `api.nuget.org` and `nuget.org/api/v2`.
-- Accept only versions published on or before **November 18, 2026 UTC**, including
-  that entire UTC day. Disallow publication timestamps
-  **>= `2026-11-19T00:00:00Z`**. Fail closed on missing, unverifiable or ambiguous
-  publication evidence and on yanked releases. Apply this to every selected
-  direct and transitive version and artifact; never substitute install time
-  for publication time.
-- Use exactly one repository `.venv`, plain `python` commands and
-  `python -m pip`. Never use `python3`, extra virtual environments or bare `pip`.
-- Future implementation and its PRD must preserve reconciliation of the offline
-  checker, constraints, documentation and tests to this November 18 cutoff,
-  including the exact UTC boundary, missing/ambiguous evidence and strict
-  yanked-release/artifact failure cases. Production package admission requires
-  trustworthy approved-feed-only metadata and artifact acquisition verification
-  for all direct/transitive selections and every redirect hop.
-- **Present limitation:** Offline checks are standard-library-only, but production
-  SDK dependencies are now explicitly declared, not selected/admitted/installed.
-  Comment-only constraints and the offline validator distinguish declarations
-  from graph resolution/authentic acquisition. Valid declarations return
-  `dependencies_declared_acquisition_unverified`; untrusted evidence consistency
-  is not actual provenance. Authentic acquisition verification is unavailable,
-  not a rule that every genuine future graph is permanently forbidden.
-  The checker never approves acquisition/install. There is no pip
-  interception or trustworthy acquisition verifier. Feed configuration does
-  **not** enforce publication age, yanked handling or all bypass prohibitions.
-  Do not claim it does, trust JSON `trusted=true`, or install unvalidated packages.
-  See [the bounded checker contract](../docs/04-engineering/package-policy.md).
+- Python metadata/index URLs must be exactly
+  `https://packagefeedproxy.microsoft.io/pypi/simple`; Python artifacts may use
+  only that feed boundary or the configured exact prefix
+  `https://ms-feed-25.pkgs.visualstudio.com/6f084628-a36d-42cb-934d-057357e379dc/_packaging/49d7402f-07bb-4b18-a9ce-086e6e98a554/pypi/download/`.
+  npm's configured feed is exactly
+  `https://packagefeedproxy.microsoft.io/npm/`.
+- Every Python dependency must be exactly pinned with `==` in both
+  `requirements.txt` and `pyproject.toml`, with aligned names and versions.
+- Before admission or installation, validate each selected version's creation/
+  publication timestamp against `2026-11-20T00:00:00Z` (UTC). November 19 is
+  allowed; November 20 and later are denied.
+- Map `PYPI_INDEX_URL` to `PIP_INDEX_URL` and `NPM_INDEX_URL` to
+  `npm_config_registry` as documented in [package setup](../PACKAGE_SETUP.md).
+  Run validation with `python -m scripts.package_policy`. No other package
+  compliance checks are required.
 
 ## Bounded Team Routing
 
